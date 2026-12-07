@@ -23,6 +23,11 @@ def register_all(mcp: MCPServer) -> None:
         users,
         virtualization,
     )
+    from ._errors import ToolErrorReporting
+
+    # Tools register through this so a failure the model can fix (wrong
+    # endpoint, refused write, 4xx from Nautobot) keeps its message.
+    mcp = ToolErrorReporting(mcp)  # type: ignore[assignment]
 
     discovery.register(mcp)
     generic.register(mcp)
