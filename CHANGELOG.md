@@ -5,6 +5,11 @@ All notable changes to **nautobot-mcp** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Tool failures the model can correct now reach it with their message instead of a bare `Error executing tool <name>`: an endpoint without `/api/`, a refused write or out-of-scope tenant, a missing client token, and HTTP errors from Nautobot (status, method, path and response body). Other exceptions stay masked
+
 ## [0.2.6] - 24-11-2026
 
 ### Added
