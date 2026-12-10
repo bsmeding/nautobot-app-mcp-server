@@ -100,9 +100,16 @@ Changelog = "https://github.com/bsmeding/nautobot-mcp-server/releases"
 
 # Keep the lockfile (and optional extras) on patched transitives flagged by
 # Dependabot. These are pulled in via Nautobot / plugin extras, not the
-# standalone MCP server runtime. Pillow stays below 13 because every
-# Nautobot 2.4–3.2 release requires pillow<13. Paramiko has no patched release.
+# standalone MCP server runtime. Paramiko has no patched release.
+#
+# Resolve the lock for CPython 3.11+ only. Nautobot releases that still
+# install on 3.10 pin social-auth-app-django<6.1 (and thus social-auth-core<6)
+# and Pillow<13, so social-auth-core 6.2 and Pillow 13 cannot be locked there.
+# The published package still allows 3.10 for the standalone server.
 [tool.uv]
+environments = [
+  "python_full_version >= '3.11'",
+]
 constraint-dependencies = [
   "GitPython>=3.1.59",
   "sqlparse>=0.6.0",
@@ -112,7 +119,8 @@ constraint-dependencies = [
   "PyJWT>=2.15.0",
   "aiohttp>=3.14.4",
   "urllib3>=2.8.0",
-  "social-auth-core>=5.0.2",
+  "social-auth-core>=6.2.0",
+  "pillow>=13",
   "oauthlib>=4.0.0",
   "multidict>=6.9.1",
 ]
